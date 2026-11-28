@@ -1,5 +1,5 @@
 diff --git a/data/start-umbriel.in b/data/start-umbriel.in
-index 96f05b9..88d009b 100644
+index 432089cb..ef51a3bc 100644
 --- a/data/start-umbriel.in
 +++ b/data/start-umbriel.in
 @@ -6,6 +6,20 @@ if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] &&
@@ -20,6 +20,6 @@ index 96f05b9..88d009b 100644
 +    esac
 +fi
 +
- if [ -n "${MANAGERPID:-}" ] && [ "${SYSTEMD_EXEC_PID:-}" = "$$" ]; then
+ if { [ -n "${MANAGERPID:-}" ] && [ "${SYSTEMD_EXEC_PID:-}" = "$$" ]; } ||
+    [ -n "${UMBRIEL_DINIT_READY_FD:-}" ]; then
    exec ${drs} @UMBRIEL_EXECUTABLE@ "$@"
- fi
