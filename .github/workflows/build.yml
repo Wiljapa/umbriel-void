@@ -64,7 +64,14 @@ jobs:
             FORCE_BUILD="true"
           fi
           
-          RELEASE_TAG="0.1.0git${COMMIT_DATE}-${SHORT_SHA}"
+          # Versão base declarada pelo upstream (arquivo VERSION), ex.: 1.0.0
+          BASE_VERSION=$(curl -sf "https://raw.githubusercontent.com/noctalia-dev/umbriel/$LATEST_SHA/VERSION" | tr -d '[:space:]' || true)
+          if ! echo "$BASE_VERSION" | grep -Eq '^[0-9]+(\.[0-9]+)+$'; then
+            BASE_VERSION="1.0.0"
+          fi
+          
+          RELEASE_TAG="${BASE_VERSION}git${COMMIT_DATE}-${SHORT_SHA}"
+          echo "base_version=${BASE_VERSION}" >> $GITHUB_OUTPUT
           echo "tag=${RELEASE_TAG}" >> $GITHUB_OUTPUT
           echo "commit_sha=${LATEST_SHA}" >> $GITHUB_OUTPUT
           echo "commit_date=${COMMIT_DATE}" >> $GITHUB_OUTPUT
@@ -89,8 +96,9 @@ jobs:
           
           # Ajustar versão nos templates para refletir a data do commit
           COMMIT_DATE="${{ steps.check_upstream.outputs.commit_date }}"
-          sed -i "s/^[[:space:]]*version=.*/version=0.1.0git${COMMIT_DATE}/" /void-packages/srcpkgs/umbriel/template
-          sed -i "s/^[[:space:]]*version=.*/version=0.1.0git${COMMIT_DATE}/" /void-packages/srcpkgs/xdg-desktop-portal-umbriel/template
+          BASE_VERSION="${{ steps.check_upstream.outputs.base_version }}"
+          sed -i "s/^[[:space:]]*version=.*/version=${BASE_VERSION}git${COMMIT_DATE}/" /void-packages/srcpkgs/umbriel/template
+          sed -i "s/^[[:space:]]*version=.*/version=${BASE_VERSION}git${COMMIT_DATE}/" /void-packages/srcpkgs/xdg-desktop-portal-umbriel/template
           
           # Permitir execução do chroot dentro do container do GitHub Actions
           echo "XBPS_ALLOW_CHROOT_BREAKOUT=yes" >> etc/conf

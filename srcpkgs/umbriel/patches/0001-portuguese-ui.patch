@@ -100,10 +100,10 @@ diff -urp src/src/scene/config_banner.cpp src.new/src/scene/config_banner.cpp
  
      // Transparent background: the panel rect behind provides the surface.
 diff --git a/src/scene/quit_confirm.cpp b/src/scene/quit_confirm.cpp
-index d931132..081175f 100644
+index cdd6d744..fbbf2784 100644
 --- a/src/scene/quit_confirm.cpp
 +++ b/src/scene/quit_confirm.cpp
-@@ -95,38 +95,62 @@ namespace umbriel {
+@@ -166,38 +166,62 @@ namespace umbriel {
      const std::string headingColor = rgbaHex(accent);
      const std::string textColor = rgbaHex(colors.textPrimary);
  
@@ -170,17 +170,17 @@ index d931132..081175f 100644
          : m_kind == Kind::InputEmulation
 -        ? std::format(
 -              "An X11 application claiming to be '{}' wants to control your pointer and keyboard.\n"
--              "Enter allows it for this Umbriel session; any other key or click denies it.",
+-              "Enter allows it for this Umbriel session; Escape denies it.",
 -              m_application
 -          )
 +        ? (pt ? std::format(
 +                    "Um aplicativo X11 que se identifica como '{}' quer controlar seu ponteiro e teclado.\n"
-+                    "Enter permite durante esta sessão do Umbriel; qualquer outra tecla ou clique nega.",
++                    "Enter permite durante esta sessão do Umbriel; Escape nega.",
 +                    m_application
 +                )
 +              : std::format(
 +                    "An X11 application claiming to be '{}' wants to control your pointer and keyboard.\n"
-+                    "Enter allows it for this Umbriel session; any other key or click denies it.",
++                    "Enter allows it for this Umbriel session; Escape denies it.",
 +                    m_application
 +                ))
          : m_kind == Kind::SessionQuit

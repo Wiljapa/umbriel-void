@@ -1,6 +1,6 @@
 # Template file for 'xdg-desktop-portal-umbriel'
 pkgname=xdg-desktop-portal-umbriel
-version=0.1.0git20261028
+version=1.0.0git20261209
 revision=1
 build_style=meson
 configure_args="-Dtests=false"
