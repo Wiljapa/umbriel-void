@@ -30,7 +30,7 @@ diff -urp src/src/scene/cheatsheet.cpp src.new/src/scene/cheatsheet.cpp
 diff -urp src/src/scene/cheatsheet_rows.cpp src.new/src/scene/cheatsheet_rows.cpp
 --- src/src/scene/cheatsheet_rows.cpp	2026-10-11 11:31:41.406218673 +0900
 +++ src.new/src/scene/cheatsheet_rows.cpp	2026-10-11 16:40:17.983141108 +0900
-@@ -298,25 +298,27 @@ namespace {
+@@ -384,27 +384,29 @@
  
    // Row data
    const char* groupTitleImpl(Group group) {
@@ -43,6 +43,9 @@ diff -urp src/src/scene/cheatsheet_rows.cpp src.new/src/scene/cheatsheet_rows.cp
      case Group::Screencasting:
 -      return "Screencasting";
 +      return pt ? "Transmissão" : "Screencasting";
+     case Group::Screenshots:
+-      return "Screenshots";
++      return pt ? "Capturas de tela" : "Screenshots";
      case Group::Focus:
 -      return "Focus";
 +      return pt ? "Foco" : "Focus";
