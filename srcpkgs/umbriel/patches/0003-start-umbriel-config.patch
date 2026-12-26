@@ -1,8 +1,8 @@
 diff --git a/data/start-umbriel.in b/data/start-umbriel.in
-index 432089cb..ef51a3bc 100644
+index 5485ea7..7df5832 100644
 --- a/data/start-umbriel.in
 +++ b/data/start-umbriel.in
-@@ -6,6 +6,20 @@ if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] &&
+@@ -22,6 +22,20 @@ if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] &&
      drs=dbus-run-session
  fi
  
@@ -20,6 +20,6 @@ index 432089cb..ef51a3bc 100644
 +    esac
 +fi
 +
- if { [ -n "${MANAGERPID:-}" ] && [ "${SYSTEMD_EXEC_PID:-}" = "$$" ]; } ||
-    [ -n "${UMBRIEL_DINIT_READY_FD:-}" ]; then
-   exec ${drs} @UMBRIEL_EXECUTABLE@ "$@"
+ launch_compositor() {
+   if [ -n "$desktop_id" ]; then
+     exec ${drs} env UMBRIEL_DESKTOP_ID="$desktop_id" UMBRIEL_DEFAULT_CONFIG="@UMBRIEL_DEFAULT_CONFIG@" \
