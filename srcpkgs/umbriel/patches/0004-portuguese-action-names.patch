@@ -1,8 +1,10 @@
+diff --git a/src/scene/cheatsheet_rows.cpp b/src/scene/cheatsheet_rows.cpp
+index 7b96ca7ad2d6942eeb4361c327ad05efe2c43a27..c89f9dcb9b090ab6feccf71566e552588b2eb333 100644
 --- a/src/scene/cheatsheet_rows.cpp
 +++ b/src/scene/cheatsheet_rows.cpp
-@@ -177,6 +177,198 @@ namespace {
-     return workspace != nullptr ? workspaceReferenceLabel(workspace->reference) : std::string{};
-   }
+@@ -283,9 +283,202 @@ namespace {
+     }
+   };
  
 +  // Nome da ação traduzido quando o LANG é pt*. A tabela é por TEXTO (o nome da
 +  // ação no config), sem depender do enum KeybindAction: se o upstream renomear
@@ -38,7 +40,7 @@
 +        {"column-move-to-output-right", "Mover coluna para tela à direita"},
 +        {"column-move-to-output-up", "Mover coluna para tela acima"},
 +        {"column-move-to-workspace", "Mover coluna para espaço"},
-+        {"column-move-to-workspace-next", "Mover coluna para próximo espaço"},
++        {"column-move-to-workspace-next", "Mover coluna ao próximo espaço"},
 +        {"column-move-to-workspace-previous", "Mover coluna para espaço anterior"},
 +        {"column-set-display", "Exibição da coluna"},
 +        {"column-show-tab-bar", "Exibir barra de abas"},
@@ -196,24 +198,20 @@
 +    return it != kPortuguese.end() ? it->second : name;
 +  }
 +
-   // Driven by the spec's argument kind and the bind's payload variant, so the
-   // set of parameterized actions lives in exactly one place: the spec table.
-   std::string actionLabel(const umbriel::Keybind& bind) {
-@@ -184,7 +376,7 @@ namespace {
-       if (spec.action != bind.action) {
-         continue;
-       }
--      std::string name(spec.name);
-+      std::string name(localizedActionName(spec.name));
-       switch (spec.argKind) {
-       case umbriel::ActionArgKind::None:
-         return name;
-@@ -812,7 +1004,7 @@ namespace umbriel {
+   std::string actionLabel(const umbriel::ActionSpec& spec, const umbriel::Keybind& bind) {
+     const std::string arguments = std::visit(ArgumentText{.kind = spec.argKind}, bind.payload);
+-    return arguments.empty() ? std::string(spec.name) : std::format("{} {}", spec.name, arguments);
++    const std::string_view name = localizedActionName(spec.name);
++    return arguments.empty() ? std::string(name) : std::format("{} {}", name, arguments);
+   }
+ 
+   // Merge key: groups keybinds with identical action for stacked display.
+@@ -562,7 +755,7 @@ namespace umbriel {
          rows[digitIndices[0]].chord = modPrefix
              + "1\xe2\x80\xa6"
                "9"; // 1…9
--        rows[digitIndices[0]].action = std::string(specName) + " 1-9";
-+        rows[digitIndices[0]].action = std::string(localizedActionName(specName)) + " 1-9";
+-        rows[digitIndices[0]].action = std::format("{} 1-9", findActionSpec(wsAction)->name);
++        rows[digitIndices[0]].action = std::format("{} 1-9", localizedActionName(findActionSpec(wsAction)->name));
          if (!rk.submapAfter.empty()) {
            rows[digitIndices[0]].action += " \xe2\x86\x92 " + rk.submapAfter;
          }
