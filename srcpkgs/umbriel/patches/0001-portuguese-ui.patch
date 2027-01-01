@@ -105,17 +105,15 @@ index 0f16960dfe7b1e1f0d29b8f894158bb5abddefcb..1e52f0df561f15fa427adfbb9f313bfe
  
      // Transparent background: the panel rect behind provides the surface.
 diff --git a/src/server/permission_prompt.cpp b/src/server/permission_prompt.cpp
-index 44ee93c7b6004aa887f85b93b5d48558f16387d0..ad57fe45cc797f0bde201cf9cc2d808da2822130 100644
+index 17376090dce936aea93a9b39c870618317c1d7f1..97a46621915d02e5e8427b3013907a1c4dcfad07 100644
 --- a/src/server/permission_prompt.cpp
 +++ b/src/server/permission_prompt.cpp
-@@ -1,9 +1,18 @@
- #include "server/permission_prompt.h"
+@@ -2,2 +2,4 @@
  
 +#include <cstdlib>
 +#include <cstring>
  #include <format>
- 
- namespace umbriel {
+@@ -6,2 +8,9 @@ namespace umbriel {
  
 +  namespace {
 +    bool portuguese() {
@@ -125,11 +123,7 @@ index 44ee93c7b6004aa887f85b93b5d48558f16387d0..ad57fe45cc797f0bde201cf9cc2d808d
 +  } // namespace
 +
    std::string printableApplication(std::string_view name) {
-     std::string printable;
-     printable.reserve(name.size());
-@@ -14,19 +23,35 @@ namespace umbriel {
-   }
- 
+@@ -16,4 +25,8 @@ namespace umbriel {
    QuitConfirm::Question question(const SessionQuitPrompt& /*prompt*/) {
 +    const bool pt = portuguese();
      return {
@@ -139,8 +133,7 @@ index 44ee93c7b6004aa887f85b93b5d48558f16387d0..ad57fe45cc797f0bde201cf9cc2d808d
 +                     : "Enter confirms; any other key or click cancels",
 +        .destructive = true
      };
-   }
- 
+@@ -22,5 +35,7 @@ namespace umbriel {
    QuitConfirm::Question question(const ScreenCastPrompt& /*prompt*/) {
 +    const bool pt = portuguese();
      return {
@@ -150,8 +143,7 @@ index 44ee93c7b6004aa887f85b93b5d48558f16387d0..ad57fe45cc797f0bde201cf9cc2d808d
 +        .detail = pt ? "Isso pode revelar outra janela ou tela. Enter confirma; qualquer outra tecla ou clique cancela"
 +                     : "This can reveal another window or screen. Enter confirms; any other key or click cancels"
      };
-   }
- 
+@@ -30,2 +45,12 @@ namespace umbriel {
    QuitConfirm::Question question(const InputEmulationPrompt& prompt) {
 +    if (portuguese()) {
 +      return {
@@ -164,11 +156,7 @@ index 44ee93c7b6004aa887f85b93b5d48558f16387d0..ad57fe45cc797f0bde201cf9cc2d808d
 +      };
 +    }
      return {
-         .heading = "Allow desktop control?",
-         .detail = std::format(
-@@ -38,6 +63,29 @@ namespace umbriel {
-   }
- 
+@@ -42,2 +67,25 @@ namespace umbriel {
    QuitConfirm::Question question(const InputCapturePrompt& prompt) {
 +    if (portuguese()) {
 +      std::string_view opcoes = "Enter permite esta sessão de captura.\n"
@@ -194,5 +182,3 @@ index 44ee93c7b6004aa887f85b93b5d48558f16387d0..ad57fe45cc797f0bde201cf9cc2d808d
 +      };
 +    }
      std::string_view choices = "Enter allows this capture session.\n"
-                                "Any other key or click denies it.";
-     if (prompt.persistMode == 1) {
